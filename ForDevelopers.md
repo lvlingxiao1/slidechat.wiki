@@ -1,6 +1,6 @@
 # If you want to continue developing this application
 
-1. Follow step 1-7 in ForSysAdmin.md
+1. Clone the repo and follow step 1-8 in [ForSysAdmin.md](ForSysAdmins)
 2. Navigate to the root directory of the app and run `chmod u+x setup.sh && ./setup.sh`
 3. To modify the APIs and other server config, take a look at `index.js` and files in `routes/`
 4. To make changes to the student client, take a look at files in `client/`
