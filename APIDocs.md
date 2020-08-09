@@ -173,3 +173,230 @@ Request body:
 -   user: userID
 
 Response: status code only
+
+## APIs for instructors
+
+### GET /api/myCourses
+
+Get the course list the instructor joined.
+
+Response JSON:
+
+-   uid: instructor's user ID
+-   user: instructor's user name
+-   courses: array of courses
+    -   role: role in the course
+    -   id: course ID
+
+### GET /api/unusedQuestions
+
+Get the list of unused questions of a slide.
+
+Request query:
+
+-   id: Slide ID
+
+Response JSON:
+
+-   Array of unused pages contain questions
+    -   questions: Array of question objects, for each question object:
+        -   status: 'solved' or 'unsolved'
+        -   time: time when the question is last update, in milliseconds since the epoch
+        -   title: title of a question
+        -   user: user who created this question
+        -   id: id of the question
+        -   create: time when the question is first created, in milliseconds since the epoch
+
+### POST /api/createCourse
+
+Create a new course.
+
+Request body:
+
+-   course: course name
+
+Response JSON:
+
+-   id: the created course ID
+
+### POST /api/updateCourseName
+
+Change the course name.
+
+Request body:
+
+-   name: course name
+-   cid: course ID
+
+Response: status code only
+
+### DELETE /api/course
+
+Delete a course.
+
+Request query:
+
+-   cid: course ID
+
+Response: status code only
+
+### POST /api/addInstructor
+
+Add a new instructor to a course.
+
+Request body:
+
+-   newUser: user ID of new instructor
+-   course: course ID
+
+Response: status code only
+
+### POST /api/addSlide
+
+Add a new slide to the course.
+
+Request body:
+
+-   cid: Course ID
+-   anonymity: anonymity level of the new slide, one of 'anyone', 'student', and 'nonymous'
+
+Request files:
+
+-   file: *.pdf
+
+Response JSON:
+
+-   id: the created Slide ID
+
+### POST /api/uploadNewSlide
+
+Upload a new version of slide.
+
+Request body:
+
+-   sid: the old Slide ID
+
+Request files:
+
+-   file: *.pdf
+
+Response: status code only
+
+### POST /api/audio
+
+Post audio to page.
+
+Request body:
+
+-   sid: Slide ID
+-   pageNum: integer range from from 1 to pageTotal (inclusive)
+
+Request files:
+
+-   file: *.mp3
+
+Response: status code only
+
+### DELETE /api/audio
+
+Delete audio on the page.
+
+Request query:
+
+-   sid: Slide ID
+-   pageNum: integer range from from 1 to pageTotal (inclusive)
+
+Response: status code only
+
+### POST /api/reorderQuestions
+
+Post the new order of the slide.
+
+Request body:
+
+-   questionOrder: the order of questions
+-   sid: Slide ID
+
+Response: status code only
+
+### POST /api/setTitle
+
+Set a new title of the slide.
+
+Request body:
+
+-   title: new title of the slide
+-   sid: Slide ID
+
+Response: status code only
+
+### POST /api/setAnonymity
+
+Set the anonymity level of the slide.
+
+Request body:
+
+-   anonymity: new anonymity level of the slide
+-   sid: Slide ID
+
+Response: status code only
+
+### POST /api/setDrawable
+
+Set drawable of the slide.
+
+Request body:
+
+-   drawable: new drawable of the slide
+-   sid: Slide ID
+
+Response: status code only
+
+### DELETE /api/slide
+
+Delete the slide.
+
+Request query:
+
+-   sid: Slide ID
+
+Response: status code only
+
+### DELETE /api/question
+
+Delete the question.
+
+Request query:
+
+-   sid: Slide ID
+-   pageNum: page number, integer range from from 1 to pageTotal (inclusive)
+-   qid: question index, integer range from from 0 to questions.length (exclusive)
+
+Response: status code only
+
+### DELETE /api/chat
+
+Delete the chat.
+Deleting the 0th chat (question body) of a question is not allowed due to it contains the time the question is created.
+
+Request query:
+
+-   sid: Slide ID
+-   pageNum: page number, integer range from from 1 to pageTotal (inclusive)
+-   qid: question index, integer range from from 0 to questions.length (exclusive)
+-   cid: chat index
+
+Response: status code only
+
+### POST /api/endorse
+
+Endorse a chat (if already endorsed by the user, then revoke endorsement).
+
+Request body:
+
+-   sid: Slide ID
+-   pageNum: page number, integer range from from 1 to pageTotal (inclusive)
+-   qid: question index, integer range from from 0 to questions.length (exclusive)
+-   cid: chat index
+
+Response: status code only
