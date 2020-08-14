@@ -13,7 +13,8 @@ sudo nano /etc/ImageMagick-6/policy.xml
 <policy domain="coder" rights="read|write" pattern="PDF" />
 ```
 
-Reference: https://askubuntu.com/questions/1127260/imagemagick-convert-not-allowed
+This is disabled by default for a historical bug in ghostscript to convert pdf to images, but it is already fixed in the latest version (>= 9.24).  
+Reference: https://www.kb.cert.org/vuls/id/332928/
 
 3. Install MongoDB, and create a database for this app.
 4. Have some authentication method(e.g. Shibboleth) set up and make "/p" sub path of the application login required. For example, if SlideChat will be running on "/slidechat", then "/slidechat/p" should be protected by login.

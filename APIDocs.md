@@ -174,6 +174,38 @@ Request body:
 
 Response: status code only
 
+### POST /api/modifyChat
+
+Modify the content of a chat message
+Only the owner of the message is allowed. Anonymous chat does not allow anyone to modify.
+Login required.
+
+Request body:
+
+-   sid: slide id
+-   qid: question index
+-   cid: chat index
+-   pageNum: page number
+-   body: message body
+
+Response: status code only
+
+### POST /api/deleteOwnChat
+
+Delete one's own chat message
+Anonymous chat does not allow anyone to delete except instructors.
+Index 0 (question body) is not allowed to delete because it contains question owner information.
+Login required.
+
+Request body:
+
+-   sid: slide id
+-   qid: question index
+-   cid: chat index
+-   pageNum: page number
+
+Response: status code only
+
 ## APIs for instructors
 
 ### GET /api/myCourses
@@ -262,7 +294,7 @@ Request body:
 
 Request files:
 
--   file: *.pdf
+-   file: \*.pdf
 
 Response JSON:
 
@@ -278,7 +310,7 @@ Request body:
 
 Request files:
 
--   file: *.pdf
+-   file: \*.pdf
 
 Response: status code only
 
@@ -293,7 +325,7 @@ Request body:
 
 Request files:
 
--   file: *.mp3
+-   file: \*.mp3
 
 Response: status code only
 
